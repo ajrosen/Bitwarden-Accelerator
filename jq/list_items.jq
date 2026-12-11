@@ -41,6 +41,17 @@ def subtitle:
     end
  ;
 
+# What pressing Return does (see BWA_DEFAULT_ACTION in the README).
+# Open the item's URL only if it has a web URL to open; otherwise
+# fall back to copying the password, note, etc.
+def defaultAction:
+  if (env.BWA_DEFAULT_ACTION // "" | ascii_downcase) == "url"
+     and ((.login.uris[0].uri // "") | test("^https?://"; "i"))
+  then "url"
+  else "field"
+  end
+ ;
+
 def favicon:
   if env.favicons != "None" and .login.uris[0].uri then
     .login.uris[0].uri | "\(env.FAVICONS_DIR)/\(split("/")[2])"
@@ -65,6 +76,7 @@ def alfred(fn; on):
 	folder: folderName(.folderId; fn),
 	uris: [ URIs ],
 	default_uri: .login.uris[0].uri,
+	defaultAction: defaultAction,
 	collections: [ (select(.collectionIds + [] | length > 0) | .collectionIds[]) ],
 	collectionCount: .collectionIds | length,
 	organization: orgName(.organizationId; on),
