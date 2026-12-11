@@ -1449,6 +1449,31 @@
 				<false/>
 			</dict>
 		</array>
+		<key>6F280FA2-C7DE-49E3-BD29-8997E2DBD9C9</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>34933B54-01D6-4E80-96BE-91DE77C0A402</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>sourceoutputuid</key>
+				<string>A58B437C-E3F6-44A1-B933-D248EEE6760C</string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+			<dict>
+				<key>destinationuid</key>
+				<string>B305AF3F-0F00-4562-8A0B-C0413C771BB7</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
 		<key>707E2E4A-B2EA-40F4-8B3D-B93D9407EC8D</key>
 		<array>
 			<dict>
@@ -2857,7 +2882,7 @@
 		<array>
 			<dict>
 				<key>destinationuid</key>
-				<string>B305AF3F-0F00-4562-8A0B-C0413C771BB7</string>
+				<string>6F280FA2-C7DE-49E3-BD29-8997E2DBD9C9</string>
 				<key>modifiers</key>
 				<integer>0</integer>
 				<key>modifiersubtext</key>
@@ -9220,6 +9245,38 @@
 			<key>version</key>
 			<integer>1</integer>
 		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>conditions</key>
+				<array>
+					<dict>
+						<key>inputstring</key>
+						<string>{var:defaultAction}</string>
+						<key>matchcasesensitive</key>
+						<false/>
+						<key>matchmode</key>
+						<integer>0</integer>
+						<key>matchstring</key>
+						<string>url</string>
+						<key>outputlabel</key>
+						<string>url</string>
+						<key>uid</key>
+						<string>A58B437C-E3F6-44A1-B933-D248EEE6760C</string>
+					</dict>
+				</array>
+				<key>elselabel</key>
+				<string>field</string>
+				<key>hideelse</key>
+				<false/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.utility.conditional</string>
+			<key>uid</key>
+			<string>6F280FA2-C7DE-49E3-BD29-8997E2DBD9C9</string>
+			<key>version</key>
+			<integer>1</integer>
+		</dict>
 	</array>
 	<key>readme</key>
 	<string># Bitwarden Accelerator
@@ -10102,6 +10159,17 @@ lock.sh</string>
 			<real>1825</real>
 			<key>ypos</key>
 			<real>330</real>
+		</dict>
+		<key>6F280FA2-C7DE-49E3-BD29-8997E2DBD9C9</key>
+		<dict>
+			<key>colorindex</key>
+			<integer>11</integer>
+			<key>note</key>
+			<string>Default action</string>
+			<key>xpos</key>
+			<real>110</real>
+			<key>ypos</key>
+			<real>1640</real>
 		</dict>
 		<key>707E2E4A-B2EA-40F4-8B3D-B93D9407EC8D</key>
 		<dict>
@@ -11797,6 +11865,8 @@ add_item.sh</string>
 	</array>
 	<key>variables</key>
 	<dict>
+		<key>BWA_DEFAULT_ACTION</key>
+		<string></string>
 		<key>BWA_PATH</key>
 		<string></string>
 		<key>DEBUG</key>
@@ -11809,6 +11879,7 @@ add_item.sh</string>
 	<key>variablesdontexport</key>
 	<array>
 		<string>DEBUG</string>
+		<string>BWA_DEFAULT_ACTION</string>
 		<string>BWA_PATH</string>
 		<string>bwport</string>
 	</array>

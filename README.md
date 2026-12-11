@@ -202,6 +202,12 @@ Setting DEBUG to *3* will make Bitwarden Accelerator write messages to both loca
 
 Set this if any of Bitwarden Accelerator's dependencies are installed in a location *not* checked by the workflow.  The format is the same as the `$PATH` variable — a list of directories separated by colons (`:`).
 
+#### BWA_DEFAULT_ACTION
+
+What happens when you select an item in the [Item List](#item-list) without a modifier.  Leave it empty (the default) to copy the password or TOTP code to the clipboard.  Set it to ***url*** to open the item's first URL in your default browser instead, the same as *Control + Command*.
+
+Items without a web (*http* or *https*) URL, such as notes and cards, keep the default behavior.  *Shift + Command* still copies a login's password.
+
 #### bwhost
 
 The value for the *--hostname* option given to ***bw serve***. The default value is ***localhost***. See [Network](https://github.com/ajrosen/Bitwarden-Accelerator/wiki/Network) for reasons you might need to set this.
@@ -411,7 +417,7 @@ Copy a login item's password to the clipboard.  Use these modifiers to copy othe
 
 |Modifiers|Action|
 |-|-|
-|None|Copy password or TOTP code to the clipboard (see *Automatic field rotation* below)|
+|None|Copy password or TOTP code to the clipboard (see *Automatic field rotation* below), or open the first URL (see [BWA_DEFAULT_ACTION](#bwa_default_action))|
 |Control|Copy username to the clipboard|
 |Shift|Copy TOTP code to the clipboard|
 |Shift + Command|Copy password to the clipboard|
